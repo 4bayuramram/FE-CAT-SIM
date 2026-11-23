@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { supabase } from "../../lib/supabaseClient";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
@@ -15,6 +15,7 @@ export default function LoginPage() {
   const [showInfo, setShowInfo] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const validateForm = () => {
     if (!email || !password) {
@@ -78,7 +79,7 @@ export default function LoginPage() {
     if (data?.session) {
       //  sync session ke supabase runtime
       await supabase.auth.setSession(data.session);
-      navigate("/home/simulasi");
+      navigate(location.state?.from || "/home/simulasi", { replace: true });
     }
   };
 

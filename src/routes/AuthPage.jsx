@@ -6,6 +6,7 @@ import TermsPage from "../pages/auth/TermsPage";
 import RegisterPage from "../pages/auth/RegisterPage";
 import AuthCallback from "../pages/auth/AuthCallback";
 import PaymentPage from "../pages/payment/PaymentPage";
+import PaymentGuard from "./PaymentGuard";
 import SEO from "../components/seo/SEO";
 
 // Semua route di sini (login, register, payment, dll) sengaja di-noindex:
@@ -26,7 +27,14 @@ export default function BasePage() {
         <Route path="/daftar" element={<RegisterPage />} />
         <Route path="/Privacy" element={<PrivacyPage />} />
         <Route path="/TermsPage" element={<TermsPage />} />
-        <Route path="/payment/:paketId" element={<PaymentPage />} />
+        <Route
+          path="/payment/:paketId"
+          element={
+            <PaymentGuard>
+              <PaymentPage />
+            </PaymentGuard>
+          }
+        />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
