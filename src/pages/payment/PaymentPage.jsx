@@ -82,7 +82,10 @@ export default function PaymentPage() {
 
       const res = await fetch(`${WORKER_URL}/create-transaction`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
         body: JSON.stringify({
           order_id: `ORDER-${user.id.slice(0, 8)}-${Date.now()}`,
           customer_name: user.user_metadata?.full_name || user.email,
