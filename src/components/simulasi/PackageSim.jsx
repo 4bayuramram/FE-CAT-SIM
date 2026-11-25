@@ -380,7 +380,7 @@ export default function Sematkan() {
             className="text-2xl md:text-4xl font-extrabold"
             style={{ color: "#00467f" }}
           >
-            Daftar Paket Tryout
+            DAFTAR PAKET 
           </h2>
         </div>
 
