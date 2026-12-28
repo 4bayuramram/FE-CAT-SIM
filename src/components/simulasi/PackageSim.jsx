@@ -266,7 +266,7 @@ export default function Sematkan() {
       const [packagesRes, accessRes] = await Promise.all([
         supabase
           .from("packages")
-          .select("*")
+          .select("*").eq('is_active', true)
           .order("title", { ascending: true }),
         session?.user
           ? supabase

@@ -207,7 +207,7 @@ export default function PaymentPage() {
                   </div>
                   <div>
                     <p className="text-xs uppercase text-gray-500">Soal</p>
-                    <p className="font-bold text-[#001f3f]">110 Soal</p>
+                    <p className="font-bold text-[#001f3f]">{paket.question_count} Soal</p>
                   </div>
                 </div>
 
@@ -217,7 +217,7 @@ export default function PaymentPage() {
                   </div>
                   <div>
                     <p className="text-xs uppercase text-gray-500">Durasi</p>
-                    <p className="font-bold text-[#001f3f]">95 Menit</p>
+                    <p className="font-bold text-[#001f3f]">{paket.duration_minutes} Menit</p>
                   </div>
                 </div>
               </div>
