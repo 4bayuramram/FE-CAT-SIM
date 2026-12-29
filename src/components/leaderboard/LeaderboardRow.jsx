@@ -25,6 +25,7 @@ export default function LeaderboardRow({
   score,
   duration,
   variant = "normal",
+  hideAvatar = false,
 }) {
   const isCurrent = variant === "current";
   const isHidden = variant === "hidden";
@@ -78,7 +79,7 @@ export default function LeaderboardRow({
 
       {/* Peserta (avatar + nama, lokasi tampil di sini khusus mobile) */}
       <div className="flex-1 min-w-0 flex items-center gap-3 md:col-span-4 md:gap-4">
-        {isHidden ? (
+        {hideAvatar ? null : isHidden ? (
           <div className="w-9 h-9 md:w-12 md:h-12 rounded-full bg-[var(--lb-surface-container)] flex items-center justify-center shrink-0">
             <LockRoundedIcon fontSize="small" className="text-[var(--lb-outline)]" />
           </div>

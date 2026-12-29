@@ -1,3 +1,5 @@
+import MasteringList from "./features/mastering/MasteringList";
+import MasteringPage from "./features/mastering/MasteringPage";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { supabase } from "./lib/supabaseClient";
@@ -47,6 +49,8 @@ export default function App() {
           <Route path="/cpn-z/*" element={<AuthPage />} />
 
           {/* fallback */}
+          {import.meta.env.DEV && <Route path="/mastering" element={<MasteringList />} />}
+          {import.meta.env.DEV && <Route path="/mastering/:subtopik" element={<MasteringPage />} />}
           <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </div>
