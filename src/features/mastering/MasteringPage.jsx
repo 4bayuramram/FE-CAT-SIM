@@ -82,7 +82,7 @@ function Latihan({ kategori, nama: TOPIK }) {
       <main>
         <section className="mst-card mst-panel">
           <div className="mst-isi">
-            <h2>{TOPIK} nomor {item.no}</h2>
+            <h2>Soal {item.no} · {TOPIK}</h2>
             <SoalCard item={item} jawab={jawab} />
             {jawab && (
               <div className="mst-bahas">

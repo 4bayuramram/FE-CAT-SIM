@@ -14,12 +14,12 @@ export const cariSubtopik = (id) => {
 };
 
 // Soal contoh gratis (1-5). Soal 6+ hanya boleh dari DB.
-const FILE = import.meta.glob("./gratis/*.js", { eager: true, import: "default" });
+const FILE = import.meta.glob("./gratis/*/*.js", { eager: true, import: "default" });
 
 export const soalGratis = (nama) =>
-  FILE["./gratis/" + slug(nama) + ".js"]?.map((s) => ({
+  FILE["./gratis/" + cariSubtopik(slug(nama)).kategori + "/" + slug(nama) + ".js"]?.map((s) => ({
     ...s,
-    pembahasan: [s.pembahasan, s.cara_cepat && "Cara cepat: " + s.cara_cepat].filter(Boolean).join(" "),
+    pembahasan: [s.pembahasan, s.cara_cepat && "Cara cepat: " + s.cara_cepat].filter(Boolean).join("\n\n"),
   })) ??
   [1, 2, 3, 4, 5].map((no) => ({
     no,

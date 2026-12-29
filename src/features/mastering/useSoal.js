@@ -20,7 +20,7 @@ export default function useSoal(kategori, nama) {
       const soal = data.map((s) => ({
         ...s,
         no: s.nomor,
-        pembahasan: [s.pembahasan, s.cara_cepat && "Cara cepat: " + s.cara_cepat].filter(Boolean).join(" "),
+        pembahasan: [s.pembahasan, s.cara_cepat && "Cara cepat: " + s.cara_cepat].filter(Boolean).join("\n\n"),
       }));
       if (!batal) setDb({ punya: true, soal });
     })();

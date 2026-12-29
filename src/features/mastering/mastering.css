@@ -48,3 +48,5 @@
 .mst-isi>*{flex-shrink:0}
 .mst-isi>.mst-bahas:has(.mst-isi-bahas){flex:1 0 180px;min-height:0;display:flex;flex-direction:column;align-items:flex-start}
 .mst-isi-bahas{flex:1;min-height:0;overflow:auto;align-self:stretch;align-content:start}
+
+.mst-bahas{position:relative}
